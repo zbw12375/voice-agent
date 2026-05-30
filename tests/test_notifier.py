@@ -109,19 +109,22 @@ class TestWeComNotifier:
 class TestCreateNotifier:
     def test_create_pushplus_notifier(self):
         with patch.dict("os.environ", {"PUSHPLUS_TOKEN": "my_pushplus_token"}, clear=True):
-            from notifier import create_notifier
-            notifier = create_notifier()
-            assert isinstance(notifier, PushPlusNotifier)
-            assert notifier.token == "my_pushplus_token"
+            with patch("dotenv.load_dotenv"):
+                from notifier import create_notifier
+                notifier = create_notifier()
+                assert isinstance(notifier, PushPlusNotifier)
+                assert notifier.token == "my_pushplus_token"
 
     def test_create_wecom_notifier(self):
         with patch.dict("os.environ", {"WECOM_WEBHOOK_URL": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=ABC"}, clear=True):
-            from notifier import create_notifier
-            notifier = create_notifier()
-            assert isinstance(notifier, WeComNotifier)
+            with patch("dotenv.load_dotenv"):
+                from notifier import create_notifier
+                notifier = create_notifier()
+                assert isinstance(notifier, WeComNotifier)
 
     def test_create_no_notifier(self):
         with patch.dict("os.environ", {}, clear=True):
-            from notifier import create_notifier
-            notifier = create_notifier()
-            assert notifier is None
+            with patch("dotenv.load_dotenv"):
+                from notifier import create_notifier
+                notifier = create_notifier()
+                assert notifier is None

@@ -102,7 +102,7 @@ def create_notifier() -> PushPlusNotifier | WeComNotifier:
     import os
     from dotenv import load_dotenv
 
-    load_dotenv(".env.local")
+    load_dotenv(".env", override=True)
 
     pushplus_token = os.getenv("PUSHPLUS_TOKEN")
     if pushplus_token:
